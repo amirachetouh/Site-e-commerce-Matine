@@ -1,0 +1,6 @@
+# Empêche l'exécution de n'importe quel script dans ce dossier,
+# même si quelqu'un arrive à y déposer un fichier malveillant
+# déguisé en image (ex: photo.php.jpg).
+<FilesMatch "\.(php|phtml|php3|php4|php5|pl|py|cgi|asp|sh)$">
+  Require all denied
+</FilesMatch>
