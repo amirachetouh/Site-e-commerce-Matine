@@ -1,37 +1,30 @@
-/* ===========================================================
-   SÈVE — Cosmétique végétale
-   Style inspiré de mercihandy.com : coloré, rond, joyeux
-   Tokens : voir variables ci-dessous
-   =========================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
 
 :root {
-  /* Couleurs — palette arc-en-ciel pastel */
-  --ivory: #FFFBF4;  --forest: #FF5C8A;        /* rose vif — couleur de marque principale */
-  --forest-dark: #E23E70;   /* rose foncé — hover / accents forts */
-  --bronze: #FFD23F;        /* jaune soleil — accent secondaire */
+  --ivory: #FFFBF4;  --forest: #FF5C8A;        
+  --forest-dark: #E23E70;   
+  --bronze: #FFD23F;       
   --bronze-dark: #F5B700;
-  --rose: #FFE3EE;          /* rose pâle — fonds dégradés */
-  --card: #FFF3E4;          /* crème pêche — fond des cartes */
+  --rose: #FFE3EE;          
+  --card: #FFF3E4;          
   --ink: #241F26;
   --ink-soft: #6E6875;
   --line: rgba(226, 62, 112, 0.14);
 
-  /* Couleurs additionnelles pour touches multicolores */
+
   --blue: #4FC3F7;
   --green: #7ED957;
   --purple: #B388FF;
 
-  /* Typographie — rondes et amicales */
   --font-display: "Baloo 2", "Quicksand", sans-serif;
   --font-body: "Nunito", sans-serif;
 
-  /* Autres */
+
   --radius: 26px;
   --radius-sm: 16px;
   --shadow: 0 20px 40px -20px rgba(226, 62, 112, 0.28);
   --container: 1180px;
-  --announce-h: 40px;  /* hauteur fixe du bandeau d'annonce, utilisée pour positionner le header flottant sur le hero */
+  --announce-h: 40px;  
 }
 
 * { box-sizing: border-box; }
@@ -63,7 +56,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   margin-bottom: 14px;
 }
 
-/* ===== Boutons ===== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -86,7 +78,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 .btn-ghost:hover { background: var(--forest); color: var(--ivory); }
 
-/* ===== Bandeau annonce ===== */
 .announce-bar {
   background: linear-gradient(90deg, var(--blue) 0%, var(--rose) 35%, var(--bronze) 70%, var(--purple) 100%);
   color: var(--ink);
@@ -102,7 +93,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 .announce-bar p { margin: 0; }
 
-/* ===== Header (2 lignes, façon mercihandy.com) ===== */
 .site-header {
   position: sticky;
   top: 0;
@@ -113,14 +103,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
 }
 
-/* Header flottant par-dessus la vidéo du hero (page d'accueil uniquement) :
-   transparent au chargement, la vidéo remonte "derrière" lui grâce à la
-   marge négative sur .hero ; dès qu'on scrolle, .is-scrolled restaure le
-   fond plein habituel pour rester lisible sur le reste du site (voir JS). */
 .site-header.header-over-hero {
   position: absolute;
   left: 0; right: 0;
-  top: var(--announce-h, 40px); /* juste sous le bandeau d'annonce, qui lui reste normal */
+  top: var(--announce-h, 40px); 
   background: transparent;
   border-bottom: none;
   backdrop-filter: none;
@@ -133,7 +119,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   border-bottom: 1px solid var(--line);
 }
 
-/* Ligne 1 : recherche + langue | logo centré | compte + panier */
 .navbar-top {
   max-width: var(--container);
   margin: 0 auto;
@@ -157,7 +142,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   color: var(--forest-dark);
 }
 
-/* Ligne 2 : catégories */
 .navbar-bottom {
   max-width: var(--container);
   margin: 0 auto;
@@ -189,9 +173,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 .nav-links a:hover::after { transform: scaleX(1); }
 
-/* Mega-menu "Meilleures ventes" — pleine largeur, apparaît au survol.
-   Ancré au <header> (position:sticky = contexte de positionnement), PAS au
-   lien survolé, sinon le panneau se décale selon la catégorie survolée. */
 .mega-dropdown {
   position: absolute;
   top: 100%;
@@ -314,7 +295,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   transition: all 0.25s ease;
 }
 
-/* ===== Hero (deux colonnes : image à gauche, contenu centré à droite) ===== */
 .hero {
   position: relative;
   display: grid;
@@ -323,8 +303,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   max-width: none;
   margin: 0;
   padding: 0;
-  /* Panneau uni à droite (comme la référence) : la moitié gauche reste
-     transparente car la vidéo/image de .hero-media la recouvre déjà. */
   background: linear-gradient(to right, transparent 40%, var(--card) 40%);
 }
 .hero-media {
@@ -408,7 +386,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 
-/* Onglet flottant "Avis" façon Merci Handy */
 .side-tab {
   position: fixed;
   top: 50%;
@@ -426,7 +403,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 .side-tab:hover { background: var(--forest-dark); }
 
-/* Bouton play/pause discret pour respecter le choix de l'utilisateur */
 .hero-video-toggle {
   position: absolute;
   bottom: 24px;
@@ -443,7 +419,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 .hero-video-toggle:hover { background: rgba(250,246,239,0.4); }
 
-/* ===== Animation d'entrée du Hero ===== */
 .hero-content .hero-rating,
 .hero-content h1,
 .hero-content p,
@@ -469,7 +444,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
 }
 
 
-/* ===== Ticker ingrédients ===== */
 .ingredient-ticker {
   background: var(--forest);
   overflow: hidden;
@@ -492,7 +466,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; color: var(--fo
   to { transform: translateX(-50%); }
 }
 
-/* ===== Sections génériques ===== */
 section:not(.hero):not(.ingredient-ticker) {
   max-width: var(--container);
   margin: 0 auto;
@@ -518,7 +491,6 @@ section:not(.hero):not(.ingredient-ticker) {
   color: var(--bronze-dark);
 }
 
-/* ===== Catégories ===== */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -542,9 +514,7 @@ section:not(.hero):not(.ingredient-ticker) {
   box-shadow: var(--shadow);
   background: var(--ivory);
 }
-/* Toutes les photos de catégorie sont forcées à la même taille et au
-   même format (portrait 3:4), quelle que soit la taille du fichier
-   original — object-fit: cover recadre proprement sans déformer. */
+
 .category-image {
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -570,7 +540,6 @@ section:not(.hero):not(.ingredient-ticker) {
 .cat-maquillage { background: var(--purple); }
 .cat-parfum { background: var(--green); }
 
-/* ===== Produits ===== */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -620,7 +589,6 @@ section:not(.hero):not(.ingredient-ticker) {
 }
 .add-btn:hover { background: var(--bronze-dark); transform: scale(1.08); }
 
-/* ===== Bandeau avis (plein écran, rose) ===== */
 .reviews-banner {
   max-width: none;
   margin: 0;
@@ -680,7 +648,6 @@ section:not(.hero):not(.ingredient-ticker) {
 .reviews-nav:hover { transform: scale(1.08); }
 .reviews-nav.is-disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 
-/* ===== Bannière mission ===== */
 
 .mission-banner {
   max-width: none;
@@ -706,7 +673,6 @@ section:not(.hero):not(.ingredient-ticker) {
   object-position: center;
 }
 
-/* ===== Texte ===== */
 
 .mission-text {
   width: 100%;
@@ -738,7 +704,6 @@ section:not(.hero):not(.ingredient-ticker) {
   margin: 0;
 }
 
-/* ===== Mobile ===== */
 
 @media (max-width: 900px) {
 
@@ -757,7 +722,7 @@ section:not(.hero):not(.ingredient-ticker) {
     min-height: 280px;
   }
 }
-/* ===== Catégories en tuiles ===== */
+
 .category-tile-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .category-tile {
   position: relative;
@@ -786,7 +751,6 @@ section:not(.hero):not(.ingredient-ticker) {
 @media (max-width: 900px) { .category-tile-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .category-tile-grid { grid-template-columns: repeat(2, 1fr); } }
 
-/* ===== Préparé avec soin ===== */
 .prepared-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -843,7 +807,6 @@ section:not(.hero):not(.ingredient-ticker) {
   }
 }
 
-/* ===== Chiffres clés (cartes famille) ===== */
 .family-stats { text-align: center; }
 .family-stats > h2 { margin-bottom: 6px; }
 .family-stats > .subtitle { color: var(--ink-soft); margin-bottom: 40px; }
@@ -862,7 +825,6 @@ section:not(.hero):not(.ingredient-ticker) {
 
 @media (max-width: 720px) { .family-stats-grid { grid-template-columns: 1fr; } }
 
-/* ===== Chiffres clés ===== */
 .stats-bar {
   display: flex;
   justify-content: center;
@@ -881,7 +843,6 @@ section:not(.hero):not(.ingredient-ticker) {
 }
 .stat-label { font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
 
-/* ===== Carrousels par catégorie ===== */
 .category-carousels { display: flex; flex-direction: column; gap: 50px; }
 .carousel-block .section-head { margin-bottom: 22px; }
 .carousel-track {
@@ -914,8 +875,7 @@ section:not(.hero):not(.ingredient-ticker) {
 .carousel-name { font-family: var(--font-display); font-size: 1rem; color: var(--forest-dark); }
 .carousel-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
 
-/* ===== Bandeau réassurance ===== */
-/* ===== Réassurance ===== */
+
 .reassurance-bar {
   width: 100%;
   display: flex;
@@ -956,7 +916,7 @@ section:not(.hero):not(.ingredient-ticker) {
   color: var(--ink-soft);
   line-height: 1.4;
 }
-/* ===== Tablette ===== */
+
 @media (max-width: 1000px) {
   .reassurance-bar {
     gap: 15px;
@@ -977,7 +937,7 @@ section:not(.hero):not(.ingredient-ticker) {
     font-size: 0.75rem;
   }
 }
-/* ===== Mobile ===== */
+
 @media (max-width: 640px) {
   .reassurance-bar {
     flex-direction: column;
@@ -992,7 +952,6 @@ section:not(.hero):not(.ingredient-ticker) {
   }
 }
 
-/* ===== Engagement ===== */
 .commitment {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -1015,7 +974,6 @@ section:not(.hero):not(.ingredient-ticker) {
   flex-shrink: 0;
 }
 
-/* ===== Témoignages ===== */
 .testimonial-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1031,7 +989,6 @@ section:not(.hero):not(.ingredient-ticker) {
 .testimonial-card p { font-style: italic; color: var(--ink); margin-bottom: 16px; }
 .author { font-weight: 700; font-size: 0.85rem; color: var(--forest-dark); }
 
-/* ===== Newsletter ===== */
 .newsletter {
   background: var(--forest);
   border-radius: 32px;
@@ -1074,7 +1031,6 @@ section:not(.hero):not(.ingredient-ticker) {
   margin-bottom: 34px;
 }
 
-/* ===== Barre de filtres (page catégorie) ===== */
 .filter-bar {
   display: flex;
   gap: 18px;
@@ -1109,7 +1065,6 @@ section:not(.hero):not(.ingredient-ticker) {
   .filter-group input, .filter-group select { width: 100%; }
 }
 
-/* ===== Page catégorie ===== */
 .category-page-head {
   text-align: center;
   max-width: 620px;
@@ -1121,7 +1076,6 @@ section:not(.hero):not(.ingredient-ticker) {
 }
 .category-page-head p { color: var(--ink-soft); }
 
-/* ===== Page fiche produit ===== */
 .product-detail {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1200,7 +1154,6 @@ section:not(.hero):not(.ingredient-ticker) {
   .product-detail-media { min-height: 320px; }
 }
 
-/* ===== Formulaires "Ajouter au panier" (invisibles dans le layout) ===== */
 .add-form { display: contents; }
 
 .add-form-detail {
@@ -1225,7 +1178,6 @@ section:not(.hero):not(.ingredient-ticker) {
   text-align: center;
 }
 
-/* ===== Page panier ===== */
 .cart-page h1 {
   font-size: clamp(1.9rem, 3.4vw, 2.4rem);
   margin-bottom: 34px;
@@ -1380,7 +1332,6 @@ section:not(.hero):not(.ingredient-ticker) {
   .auth-box { padding: 32px 22px; }
 }
 
-/* ===== Avis clients ===== */
 .product-reviews {
   max-width: 720px;
   margin: 0 auto;
@@ -1530,9 +1481,6 @@ section:not(.hero):not(.ingredient-ticker) {
   .footer-grid { grid-template-columns: 1fr; }
 }
 
-/* ===========================================================
-   Back-office admin
-   =========================================================== */
 .admin-body { background: var(--ivory); }
 .admin-layout { display: flex; min-height: 100vh; }
 
@@ -1720,7 +1668,6 @@ section:not(.hero):not(.ingredient-ticker) {
   border: 1px dashed var(--line);
 }
 
-/* ===== Statuts de commande (couleurs) ===== */
 .admin-badge-attente     { background: var(--bronze); }
 .admin-badge-preparation { background: #7A6A52; }
 .admin-badge-expediee    { background: #4A6FA5; }
@@ -1743,20 +1690,16 @@ section:not(.hero):not(.ingredient-ticker) {
 .admin-status-annulee     { background: #B5473F; }
 .status-form { margin: 0; }
 
-/* ===== Statut sur confirmation.php ===== */
 .confirmation-page > p.confirmation-status { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: -20px; margin-bottom: 30px; }
 
-/* ===== Ligne de commande "Mon compte" avec statut ===== */
 .order-list-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .order-list-price { font-weight: 700; white-space: nowrap; }
 
-/* ===== Focus visible (accessibilité) ===== */
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 2px solid var(--bronze-dark);
   outline-offset: 2px;
 }
 
-/* ===== Réduction de mouvement ===== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker-track { animation: none; }
@@ -1766,9 +1709,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   * { transition: none !important; }
 }
 
-/* ===========================================================
-   Responsive
-   =========================================================== */
 @media (max-width: 1024px) {
   .category-grid { grid-template-columns: repeat(3, 1fr); }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1776,7 +1716,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* Sur mobile : on coupe la vidéo (data + perf) et on affiche l'image poster à la place */
 @media (max-width: 640px) {
   .hero-video { display: none; }
   .hero-media {
@@ -1790,8 +1729,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (max-width: 720px) {
   .navbar-top { padding: 12px 16px 8px; gap: 8px; }
   .logo { font-size: 1.4rem; }
-  .lang-btn { display: none; } /* on garde la recherche + le burger, la langue passe dans le menu si besoin */
-  .navbar-bottom { padding: 0; } /* la ligne 2 n'a plus de contenu visible : nav-links passe en position absolute ci-dessous */
+  .lang-btn { display: none; } 
+  .navbar-bottom { padding: 0; } 
 
   .nav-links {
     position: absolute;
@@ -1814,7 +1753,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .nav-item { width: 100%; }
   .nav-links a { display: block; padding: 12px 24px; }
   .nav-links a::after { display: none; }
-  /* Sur mobile, le mega-menu se replie sous son lien au lieu d'un survol plein écran */
+  
   .mega-dropdown {
     position: static;
     width: 100%;

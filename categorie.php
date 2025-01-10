@@ -1,24 +1,12 @@
 <?php
-/**
- * categorie.php — liste des produits d'une catégorie
- * -----------------------------------------------------------
- * Utilisation : categorie.php?id=1
- * Le numéro correspond à l'id de la table "categories".
- * -----------------------------------------------------------
- */
 
 require 'config/database.php';
 
-// On récupère l'id envoyé dans l'URL (?id=1). On force en entier (int)
-// par sécurité : ça empêche d'injecter autre chose qu'un nombre.
 $categorieId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-
-// 1) On cherche la catégorie elle-même (pour son nom et sa description)
 $stmtCat = $pdo->prepare('SELECT * FROM categories WHERE id = ?');
 $stmtCat->execute([$categorieId]);
 $categorie = $stmtCat->fetch();
 
-// Si aucune catégorie ne correspond à cet id, on arrête proprement
 if (!$categorie) {
     $pageTitle = 'Catégorie introuvable — Matine';
     include 'includes/header.php';
@@ -27,15 +15,10 @@ if (!$categorie) {
     exit;
 }
 
-// 2) On récupère les produits de cette catégorie, avec filtres optionnels
-//    (prix min/max) et un tri choisi par l'utilisateur.
 $prixMin = (isset($_GET['prix_min']) && $_GET['prix_min'] !== '') ? (float)$_GET['prix_min'] : null;
 $prixMax = (isset($_GET['prix_max']) && $_GET['prix_max'] !== '') ? (float)$_GET['prix_max'] : null;
 $tri = $_GET['tri'] ?? 'nom_asc';
 
-// Sécurité : on ne construit JAMAIS le "ORDER BY" à partir du texte
-// envoyé par l'utilisateur directement. On passe par cette liste
-// blanche de valeurs autorisées, sinon on retombe sur un tri par défaut.
 $triAutorises = [
     'nom_asc'   => 'nom ASC',
     'prix_asc'  => 'prix ASC',
